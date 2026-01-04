@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenOps - Agentic Renewal Operations Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+            padding-left: 15px;
+            border-left: 4px solid #00d4ff;
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .agent-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .agent-box {
+            flex: 1;
+            background: linear-gradient(145deg, #2d2d44 0%, #1a1a2e 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .agent-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,212,255,0.2);
+        }
+        
+        .agent-box h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .agent-box ul {
+            list-style: none;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        
+        .agent-box ul li {
+            padding: 4px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .agent-box ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+        }
+        
+        .agent-icon {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 2rem;
+        }
+        
+        /* CDM Box */
+        .cdm-box {
+            background: linear-gradient(145deg, #1e3a5f 0%, #0d1b2a 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #00d4ff;
+        }
+        
+        .cdm-box h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .cdm-entities {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .cdm-entity {
+            background: rgba(0,212,255,0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+        
+        /* VME Box */
+        .vme-box {
+            background: linear-gradient(145deg, #3d1e5f 0%, #1a0d2a 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #7b2cbf;
+        }
+        
+        .vme-box h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .vme-rules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .vme-rule {
+            background: rgba(123,44,191,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(123,44,191,0.3);
+        }
+        
+        .vme-rule strong {
+            color: #d4a5ff;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Orchestrator */
+        .orchestrator-box {
+            background: linear-gradient(145deg, #2d4a3e 0%, #1a2e26 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #00ff88;
+        }
+        
+        .orchestrator-box h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .state-machine {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .state {
+            background: rgba(0,255,136,0.1);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0,255,136,0.3);
+        }
+        
+        .state-arrow {
+            color: #00ff88;
+            font-size: 1.2rem;
+        }
+        
+        /* HiL Box */
+        .hil-box {
+            background: linear-gradient(145deg, #5f3d1e 0%, #2a1a0d 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #ff8800;
+        }
+        
+        .hil-box h3 {
+            color: #ff8800;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .hil-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        
+        .hil-feature {
+            background: rgba(255,136,0,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,136,0,0.3);
+        }
+        
+        /* Flow Arrows */
+        .flow-arrow {
+            text-align: center;
+            color: #00d4ff;
+            font-size: 2rem;
+            margin: 15px 0;
+        }
+        
+        /* Integration Section */
+        .integrations {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .integration-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .integration-item .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .integration-item .name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .integration-item .desc {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        
+        /* Roadmap Section */
+        .roadmap {
+            margin-top: 50px;
+        }
+        
+        .roadmap-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 30px;
+        }
+        
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #00ff88, #ff8800);
+            border-radius: 2px;
+        }
+        
+        .phase {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding-top: 50px;
+        }
+        
+        .phase-dot {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1a1a2e;
+            border: 3px solid;
+        }
+        
+        .phase:nth-child(1) .phase-dot { border-color: #00d4ff; }
+        .phase:nth-child(2) .phase-dot { border-color: #7b2cbf; }
+        .phase:nth-child(3) .phase-dot { border-color: #00ff88; }
+        .phase:nth-child(4) .phase-dot { border-color: #ff8800; }
+        
+        .phase h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .phase:nth-child(1) h4 { color: #00d4ff; }
+        .phase:nth-child(2) h4 { color: #7b2cbf; }
+        .phase:nth-child(3) h4 { color: #00ff88; }
+        .phase:nth-child(4) h4 { color: #ff8800; }
+        
+        .phase .date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        
+        .phase ul {
+            list-style: none;
+            font-size: 0.75rem;
+            color: #aaa;
+            text-align: left;
+            padding: 0 10px;
+        }
+        
+        .phase ul li {
+            padding: 3px 0;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .agent-row {
+                flex-direction: column;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .roadmap-timeline {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .roadmap-timeline::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>RenOps</h1>
+        <p class="subtitle">Agentic Renewal Operations Platform for Medical Captive MGUs</p>
+        
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">67%</div>
+                <div class="stat-label">US Workers in Self-Funded Plans</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">35x</div>
+                <div class="stat-label">Workload Increase (Manual)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">225h</div>
+                <div class="stat-label">Hours Per Renewal Season</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">&lt;24h</div>
+                <div class="stat-label">Target Cycle Time (Automated)</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Multi-Agent Architecture</h2>
+        
+        <div class="architecture">
+            <!-- Agent Row -->
+            <div class="agent-row">
+                <div class="agent-box">
+                    <span class="agent-icon">📥</span>
+                    <h3>Input Agent</h3>
+                    <ul>
+                        <li>Email monitoring (IMAP/Gmail)</li>
+                        <li>Web upload endpoint</li>
+                        <li>DocuSign webhooks</li>
+                        <li>Virus scan + PII tagging</li>
+                        <li>Object store writes</li>
+                        <li>Emits: proposal.ingested</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-box">
+                    <span class="agent-icon">🔍</span>
+                    <h3>Parser Agent</h3>
+                    <ul>
+                        <li>Carrier/template detection</li>
+                        <li>OCR for scanned docs</li>
+                        <li>Field extraction (ML + rules)</li>
+                        <li>Confidence scoring</li>
+                        <li>CDM population</li>
+                        <li>Emits: proposal.parsed</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-box">
+                    <span class="agent-icon">📄</span>
+                    <h3>Document Agent</h3>
+                    <ul>
+                        <li>CDM consumption</li>
+                        <li>Template engine (Jinja2)</li>
+                        <li>Deterministic generation</li>
+                        <li>Version control</li>
+                        <li>Content hashing (SHA-256)</li>
+                        <li>Emits: proposal.assembled</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-box">
+                    <span class="agent-icon">📤</span>
+                    <h3>Output Agent</h3>
+                    <ul>
+                        <li>Email dispatch (S/MIME)</li>
+                        <li>Portal publishing</li>
+                        <li>Append-only audit log</li>
+                        <li>Supersession management</li>
+                        <li>45-day retention</li>
+                        <li>Emits: proposal.distributed</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flow-arrow">↓ Events ↓</div>
+            
+            <!-- CDM -->
+            <div class="cdm-box">
+                <h3>📊 Canonical Data Model (CDM)</h3>
+                <div class="cdm-entities">
+                    <div class="cdm-entity">Opportunity</div>
+                    <div class="cdm-entity">Option</div>
+                    <div class="cdm-entity">Proposal</div>
+                    <div class="cdm-entity">StopLossTerms</div>
+                    <div class="cdm-entity">Laser</div>
+                    <div class="cdm-entity">Rates</div>
+                    <div class="cdm-entity">EffectiveDates</div>
+                    <div class="cdm-entity">Disclosures</div>
+                    <div class="cdm-entity">DerivedMetrics</div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #888; font-size: 0.85rem;">
+                    All writes versioned • No Excel in critical path • Immutable proposals
+                </p>
+            </div>
+            
+            <div class="flow-arrow">↓ Validates ↓</div>
+            
+            <!-- VME -->
+            <div class="vme-box">
+                <h3>⚙️ Validation Model/Engine (VME)</h3>
+                <div class="vme-rules">
+                    <div class="vme-rule">
+                        <strong>Required Fields</strong>
+                        18-item checklist validation
+                    </div>
+                    <div class="vme-rule">
+                        <strong>Range Checks</strong>
+                        Deductibles, aggregates, premiums
+                    </div>
+                    <div class="vme-rule">
+                        <strong>Math Checks</strong>
+                        PEPM, corridor, totals
+                    </div>
+                    <div class="vme-rule">
+                        <strong>Cross-Doc Precedence</strong>
+                        SPD > PBM > Sales
+                    </div>
+                    <div class="vme-rule">
+                        <strong>Season Validation</strong>
+                        Effective dates, windows
+                    </div>
+                    <div class="vme-rule">
+                        <strong>Deterministic</strong>
+                        Unit tested, versioned rules
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #888; font-size: 0.85rem;">
+                    "1 + 1 = 2 always" • Human-friendly diffs • Audit trail
+                </p>
+            </div>
+            
+            <div class="flow-arrow">↓ Coordinates ↓</div>
+            
+            <!-- Orchestrator -->
+            <div class="orchestrator-box">
+                <h3>🎯 Orchestrator Agent</h3>
+                <div class="state-machine">
+                    <div class="state">INGESTED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">PARSED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">VALIDATED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">ASSEMBLED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">APPROVED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">DISTRIBUTED</div>
+                    <span class="state-arrow">→</span>
+                    <div class="state">ARCHIVED</div>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: #888; font-size: 0.85rem;">
+                    State transitions • Retries • Timeouts • Dead letter queue • Metrics
+                </p>
+            </div>
+            
+            <div class="flow-arrow">↓ Escalates ↓</div>
+            
+            <!-- HiL -->
+            <div class="hil-box">
+                <h3>👤 Human-in-the-Loop (HiL) Layer</h3>
+                <div class="hil-features">
+                    <div class="hil-feature">
+                        <strong>🟡 Yellow Cases</strong>
+                        Low confidence, warnings
+                    </div>
+                    <div class="hil-feature">
+                        <strong>🔴 Red Cases</strong>
+                        Rule failures, conflicts
+                    </div>
+                    <div class="hil-feature">
+                        <strong>🔐 Override Codes</strong>
+                        Reason required, logged
+                    </div>
+                    <div class="hil-feature">
+                        <strong>📝 Audit Trail</strong>
+                        Every action recorded
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Integrations -->
+        <h2 class="section-title">External Agent Integrations</h2>
+        <div class="integrations">
+            <div class="integration-grid">
+                <div class="integration-item">
+                    <div class="icon">📧</div>
+                    <div class="name">Email</div>
+                    <div class="desc">Gmail / O365 API</div>
+                </div>
+                <div class="integration-item">
+                    <div class="icon">✍️</div>
+                    <div class="name">DocuSign</div>
+                    <div class="desc">Webhook integration</div>
+                </div>
+                <div class="integration-item">
+                    <div class="icon">💼</div>
+                    <div class="name">Salesforce</div>
+                    <div class="desc">CRM sync</div>
+                </div>
+                <div class="integration-item">
+                    <div class="icon">🏢</div>
+                    <div class="name">Connexure</div>
+                    <div class="desc">Carrier API</div>
+                </div>
+                <div class="integration-item">
+                    <div class="icon">🌐</div>
+                    <div class="name">Broker Portal</div>
+                    <div class="desc">Self-service</div>
+                </div>
+                <div class="integration-item">
+                    <div class="icon">🔒</div>
+                    <div class="name">SSO</div>
+                    <div class="desc">Auth0 / Clerk</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Roadmap -->
+        <h2 class="section-title">Product Roadmap</h2>
+        <div class="roadmap">
+            <div class="roadmap-timeline">
+                <div class="phase">
+                    <div class="phase-dot"></div>
+                    <h4>V0: MVP</h4>
+                    <div class="date">Jan - Feb 2026</div>
+                    <ul>
+                        <li>• Input Agent (email + upload)</li>
+                        <li>• Parser (3 doc types)</li>
+                        <li>• Basic VME rules</li>
+                        <li>• HiL queue</li>
+                        <li>• Gap report generation</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-dot"></div>
+                    <h4>V1: Core</h4>
+                    <div class="date">Mar - May 2026</div>
+                    <ul>
+                        <li>• All 6 document types</li>
+                        <li>• Full CDM</li>
+                        <li>• 18-item validation</li>
+                        <li>• Document Agent</li>
+                        <li>• Version control</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-dot"></div>
+                    <h4>V2: Portal</h4>
+                    <div class="date">Jun - Aug 2026</div>
+                    <ul>
+                        <li>• Broker portal</li>
+                        <li>• Option selection</li>
+                        <li>• Auto PDF generation</li>
+                        <li>• Auto delivery</li>
+                        <li>• Andrew pilot</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-dot"></div>
+                    <h4>V3: Scale</h4>
+                    <div class="date">Sep - Nov 2026</div>
+                    <ul>
+                        <li>• Integration gateway</li>
+                        <li>• CRM Agent</li>
+                        <li>• Carrier Agent</li>
+                        <li>• SOC 2 Type I</li>
+                        <li>• GA Launch (Oct 31)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>RenOps - Agentic Renewal Operations Platform</p>
+            <p>Designed for Medical Captive MGUs, Stop-Loss Carriers, and TPAs</p>
+            <p style="margin-top: 10px;">Generated January 4, 2026</p>
+        </div>
+    </div>
+</body>
+</html>
